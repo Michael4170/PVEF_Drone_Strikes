@@ -9,18 +9,16 @@ Nowhere is safe. Every so often an enemy FPV drone picks out one of your players
 There is no message on screen. The buzz of the rotors is your warning.
 
 HOW IT WORKS
-1. 
-The first drone comes about 15 minutes into the round. After that, the next one launches 25 to 35 minutes after the last one finished.
-2. 
-It picks a random player on the US side and flies in from 700 m away.
-3. 
-It circles about 30 m above that player for 2 to 3 minutes. This is your chance to find it and shoot it down.
-4. 
-If nobody stops it, it dives and its OG-7V warhead goes off.
+
+1. The first drone comes about 15 minutes into the round. After that, the next one launches 25 to 35 minutes after the last one finished.
+2. It picks a random player on the US side and flies in from 700 m away.
+3. It circles about 30 m above that player for 2 to 3 minutes. This is your chance to find it and shoot it down.
+4. If nobody stops it, it dives and its OG-7V warhead goes off.
 Strikes are not pinpoint. Most dives are aimed 4 to 14 m off the player, and the aim point is locked when the dive starts, so keep moving. About 1 in 10 is aimed straight at you. The drone also goes off on anything it hits on the way down, so a roof or a tree can save you.
 Shoot it down and the warhead goes off in the air where the drone was hit.
 
 GOOD TO KNOW
+
 Only one drone is in the air at a time, however many players are online.
 Dead players and players more than 25 m above the ground, such as in helicopters, are not picked.
 Players in ground vehicles can be picked. You can turn this off.
@@ -28,6 +26,7 @@ If the target dies or can no longer be hunted, the drone switches to the nearest
 Server owners can set safe zones where players are not picked.
 
 SETUP
+
 Add the mod to your PVEF server along with Realistic Combat Drones, then start a round. There is nothing to place in the world.
 The first run creates a config file in your server profile:
 PVEF_DroneStrikes/config.json
@@ -35,6 +34,7 @@ Edit it and restart the server. You can change the timing, the hunted faction, s
 To try it quickly, set testMode to true. The first drone then launches after about a minute, circles for 30 seconds, and a new one follows every 5 minutes. Turn it off before you go live.
 
 REQUIRES
+
 Realistic Combat Drones by SalamiBoiDev, which provides the drone model, rotors, sound and warhead.
 This is an add-on for PVE Framework (PVEF), so run it alongside PVEF Core.
 
