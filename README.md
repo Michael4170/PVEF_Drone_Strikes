@@ -21,15 +21,10 @@ Strikes are not pinpoint. Most dives are aimed 4 to 14 m off the player, and the
 Shoot it down and the warhead goes off in the air where the drone was hit.
 
 GOOD TO KNOW
-- 
 Only one drone is in the air at a time, however many players are online.
-- 
 Dead players and players more than 25 m above the ground, such as in helicopters, are not picked.
-- 
 Players in ground vehicles can be picked. You can turn this off.
-- 
 If the target dies or can no longer be hunted, the drone switches to the nearest player it can hunt within 400 m. If there is nobody, it flies away.
-- 
 Server owners can set safe zones where players are not picked.
 
 SETUP
@@ -43,4 +38,4 @@ REQUIRES
 Realistic Combat Drones by SalamiBoiDev, which provides the drone model, rotors, sound and warhead.
 This is an add-on for PVE Framework (PVEF), so run it alongside PVEF Core.
 
-Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page https://github.com/Michael4170/Laptop-Arsenal
+Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page https://github.com/Michael4170/PVEF_Drone_Strikes/tree/main
