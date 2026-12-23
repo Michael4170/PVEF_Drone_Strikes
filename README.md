@@ -42,3 +42,5 @@ To try it quickly, set testMode to true. The first drone then launches after abo
 REQUIRES
 Realistic Combat Drones by SalamiBoiDev, which provides the drone model, rotors, sound and warhead.
 This is an add-on for PVE Framework (PVEF), so run it alongside PVEF Core.
+
+Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page https://github.com/Michael4170/Laptop-Arsenal
