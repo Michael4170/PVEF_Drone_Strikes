@@ -8,6 +8,7 @@ Every setting lives in one JSON file on the server. Players don't need to change
 - [Editing it](#editing-it)
 - [Default config](#default-config)
 - [Settings](#settings)
+- [Scaling with player count](#scaling-with-player-count)
 - [Safe zones](#safe-zones)
 - [Test mode](#test-mode)
 - [Example setups](#example-setups)
@@ -45,18 +46,25 @@ $profile:PVEF_DroneStrikes/config.json
 ```json
 {
   "enabled": true,
-  "verboseLogging": true,
+  "verboseLogging": false,
   "testMode": false,
   "playerFaction": "US",
   "dronePrefab": "{BA33C38A7715DBF8}Prefabs/Drones/PDS_StrikeDrone.et",
   "firstStrikeDelaySeconds": 900,
-  "intervalSeconds": 1800,
+  "intervalTiers": [
+    { "minPlayers": 0, "intervalSeconds": 1800 },
+    { "minPlayers": 9, "intervalSeconds": 1200 },
+    { "minPlayers": 21, "intervalSeconds": 900 },
+    { "minPlayers": 36, "intervalSeconds": 600 }
+  ],
   "intervalJitterSeconds": 300,
   "retrySeconds": 60,
   "minPlayersOnline": 1,
   "skipAboveGroundMeters": 25,
   "skipPlayersInVehicles": false,
   "safeZones": [],
+  "protectMob": true,
+  "mobSafeRadius": 300,
   "retargetRadius": 400,
   "spawnDistance": 700,
   "transitAltitude": 60,
@@ -88,7 +96,7 @@ Distances are in metres, times in seconds and speeds in metres per second.
 | Setting | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | Turns the mod on or off. |
-| `verboseLogging` | `true` | Writes extra detail to the log, such as when the next drone is due. |
+| `verboseLogging` | `false` | `false` keeps the log short. `true` adds every step the mod takes. See [Troubleshooting](#troubleshooting). |
 | `testMode` | `false` | Fast timings for testing. See [Test mode](#test-mode). |
 | `dronePrefab` | the mod's own drone | The drone to spawn. Only change it to a variant of `PDS_StrikeDrone.et`. A stock Realistic Combat Drones drone won't work. |
 
@@ -99,8 +107,8 @@ Only one drone is up at a time across the whole server.
 | Setting | Default | Limits | What it does |
 |---|---|---|---|
 | `firstStrikeDelaySeconds` | `900` | 0 or more | Wait after the round starts before the first drone. |
-| `intervalSeconds` | `1800` | 60 or more | Wait between one drone finishing and the next launching. Shooting one down early doesn't cancel this wait. |
-| `intervalJitterSeconds` | `300` | 0 to half of `intervalSeconds` | Random time added to or taken off each interval. The defaults give 25 to 35 minutes. |
+| `intervalTiers` | see below | | Wait between one drone finishing and the next launching, by how many players are online. See [Scaling with player count](#scaling-with-player-count). Shooting one down early doesn't cancel this wait. |
+| `intervalJitterSeconds` | `300` | 0 or more | Random time added to or taken off each wait. It is capped at a sixth of the interval in use, so the defaults give 25 to 35 minutes at 30 minutes and 8 to 12 minutes at 10 minutes. |
 | `retrySeconds` | `60` | 10 or more | How soon to check again when a drone is due but can't launch. |
 | `minPlayersOnline` | `1` | 1 or more | Fewest players online, on any side, for a drone to launch. |
 
@@ -114,6 +122,8 @@ The target is picked at random, with an equal chance for every player who qualif
 | `skipAboveGroundMeters` | `25` | 0 or more | Skips players higher than this above the ground, such as in helicopters. This also counts players on tall buildings. `0` turns the check off. |
 | `skipPlayersInVehicles` | `false` | | `true` skips anyone sitting in a vehicle. |
 | `safeZones` | `[]` | | Areas where players aren't picked. See [Safe zones](#safe-zones). |
+| `protectMob` | `true` | | Makes the hunted side's MOB a safe zone, found automatically on every map. See [Safe zones](#safe-zones). |
+| `mobSafeRadius` | `300` | 0 to 3000 | Size of the MOB safe zone. `0` turns it off. |
 | `retargetRadius` | `400` | 0 or more | If the target dies, leaves or stops qualifying before the dive, the drone switches to the nearest player who qualifies within this distance of it. If there is nobody, it flies off. `0` means it never switches. |
 
 ### Flight
@@ -153,9 +163,55 @@ Both messages are off by default, so the rotor sound is the only warning. Add te
 | `warnTitle` | `"Enemy drone"` | | Title used on both messages. |
 | `announceRadius` | `300` | 0 or more | How close a player must be to the drone to see `shotDownText`. |
 
+## Scaling with player count
+
+More players means drones come round more often. There is still only one drone in the air at a time.
+
+The count is the number of players online on the hunted side (`playerFaction`), alive or dead. With `playerFaction` set to `""`, it counts every player.
+
+```json
+"intervalTiers": [
+  { "minPlayers": 0, "intervalSeconds": 1800 },
+  { "minPlayers": 9, "intervalSeconds": 1200 },
+  { "minPlayers": 21, "intervalSeconds": 900 },
+  { "minPlayers": 36, "intervalSeconds": 600 }
+]
+```
+
+| Players on the hunted side | Wait between drones |
+|---|---|
+| 1 to 8 | 30 minutes |
+| 9 to 20 | 20 minutes |
+| 21 to 35 | 15 minutes |
+| 36 or more | 10 minutes |
+
+| Field | Limits | What it does |
+|---|---|---|
+| `minPlayers` | 0 or more | The tier applies once at least this many players are online. The highest tier reached is used. |
+| `intervalSeconds` | 60 or more | Wait between drones at that player count. |
+
+- **The count is checked all through the wait.** If players join and the wait drops from 30 to 20 minutes, a drone that has already waited 22 minutes launches straight away. If players leave, the wait gets longer.
+- **The order of the tiers doesn't matter.** They are sorted by `minPlayers`.
+- **For a fixed wait** whatever the player count, use one tier: `[{ "minPlayers": 0, "intervalSeconds": 1800 }]`.
+- **If you leave `intervalTiers` out**, or your file is from before this setting existed, the tiers above are used. The old `intervalSeconds` setting is no longer read.
+
 ## Safe zones
 
 Players inside a safe zone aren't picked. If a target enters one while being followed, the drone switches to someone else or flies off.
+
+### The MOB
+
+The MOB is a safe zone by default, with nothing to set up. The mod finds the hunted side's HQ on each map and protects everyone within `mobSafeRadius` (300 m) of it. The log shows where it found it:
+
+```
+[PVEF-DS]   MOB protection: 1 HQ(s) at [1634, 915], safe within 300 m.
+```
+
+If the log says `no player-side HQ found`, add your MOB to `safeZones` by hand. Set `protectMob` to `false` to let drones hunt players at the MOB.
+
+### Your own zones
+
+Add more zones, such as an airfield or a forward base, under `safeZones`. They work alongside the MOB.
 
 ```json
 "safeZones": [
@@ -179,7 +235,7 @@ Set `"testMode": true` to see a drone quickly. It replaces these settings while 
 | Setting | Value in test mode |
 |---|---|
 | `firstStrikeDelaySeconds` | 60 |
-| `intervalSeconds` | 300 |
+| `intervalTiers` | one tier: 300 seconds at any player count |
 | `intervalJitterSeconds` | 0 |
 | `followMinSeconds` and `followMaxSeconds` | 30 |
 
@@ -211,25 +267,52 @@ Change these values in your file and leave the rest as they are.
 "diveSpeed": 30
 ```
 
-**More often:** a drone every 10 to 14 minutes, once 10 players are online.
+**More often:** every 20 minutes for a small group, down to every 6 minutes for a full server.
 
 ```json
-"intervalSeconds": 720,
-"intervalJitterSeconds": 120,
-"minPlayersOnline": 10
+"intervalTiers": [
+  { "minPlayers": 0, "intervalSeconds": 1200 },
+  { "minPlayers": 10, "intervalSeconds": 720 },
+  { "minPlayers": 30, "intervalSeconds": 360 }
+]
 ```
 
 ## Troubleshooting
 
-Log lines from the mod start with `[PVEF-DS]`.
+Log lines from the mod start with `[PVEF-DS]`. The log is kept short: a few lines when the round starts, then one line when a drone launches and one when it ends.
+
+```
+[PVEF-DS] Loaded $profile:PVEF_DroneStrikes/config.json.
+[PVEF-DS] Running. Hunting US. First drone in 900 s, then by players online: 0+ players 30.0 min, 9+ players 20.0 min, 21+ players 15.0 min, 36+ players 10.0 min.
+[PVEF-DS] MOB protection: 1 HQ(s) at [1634, 915], safe within 300 m.
+[PVEF-DS] Drone #1 launched at PlayerName (3).
+[PVEF-DS] Drone struck 9 m from PlayerName (3).
+```
 
 | Log message | What it means |
 |---|---|
-| `Running. Hunting US...` | The mod started. The line shows the timings in use. |
+| `Running. Hunting US...` | The mod started. The line shows the first delay and the player-count tiers. |
+| `MOB protection: ... HQ(s) at ...` | Where the MOB safe zone is. |
+| `no player-side HQ found` | The MOB couldn't be found on this map. Add it to `safeZones`. |
+| `Drone #... launched at ...` | A drone is on its way to that player. |
+| `Drone struck ... m from ...` | It reached the end of its dive. |
+| `Drone shot down by ...` | A player shot it down. |
+| `Drone breaking off: ...` | It lost its target and flew away. The reason follows. |
 | `Disabled in config` | `enabled` is `false`. |
 | `could not be parsed` | There's a typo in the file, often a missing comma or quote. The defaults are in use. |
 | `dronePrefab ... does not load` | Check that Realistic Combat Drones is loaded and that `dronePrefab` is correct. |
-| `Drone due but no eligible player` | Nobody qualifies right now. Check `playerFaction`, `safeZones` and the skip settings. |
 | `TEST MODE is ON` | Test timings are in use. Turn `testMode` off before going live. |
 
-If a drone is due and nothing appears in the log, check that at least `minPlayersOnline` players are online.
+### More detail
+
+Set `"verboseLogging": true` to see everything the mod decides, for example:
+
+| Log message | What it means |
+|---|---|
+| `Drone due but no eligible player ... Skipped: ...` | Nobody qualifies right now. Each player is listed with the reason, such as `in safe zone MOB (212 m from it, safe within 300 m)`. |
+| `Next drone in about ... min` | When the next drone is due at the current player count. |
+| `... hunted player(s) online - drones now every ... min` | The player count moved into another tier. |
+| `Drone on ... following` / `Drone diving on ...` | The drone has started circling, or started its dive. |
+| `No intervalTiers in the file` | Your file has no tiers, so the built-in ones are used. |
+
+If a drone is due and nothing appears in the log, check that at least `minPlayersOnline` players are online, then turn on `verboseLogging` to see who is being skipped and why.
