@@ -43,6 +43,8 @@ Edit it and restart the server. You can change the timing and how it scales with
 
 To try it quickly, set testMode to true. The first drone then launches after about a minute, circles for 30 seconds, and a new one follows every 5 minutes. Turn it off before you go live.
 
+Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page 
+
 
 REQUIRES
 
