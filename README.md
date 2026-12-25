@@ -9,7 +9,6 @@ Nowhere is safe. Every so often an enemy FPV drone picks out one of your players
 
 There is no message on screen. The buzz of the rotors is your warning.
 
-
 HOW IT WORKS
 
 1. The first drone comes about 15 minutes into the round. After that, the next one launches a while after the last one finished. The more players are online, the shorter the wait: about 30 minutes for up to 8 players, down to about 10 minutes for 36 or more.
@@ -21,7 +20,6 @@ Strikes are not pinpoint. Most dives are aimed 4 to 14 m off the player, and the
 
 Shoot it down and the warhead goes off in the air where the drone was hit.
 
-
 GOOD TO KNOW
 
 - Only one drone is in the air at a time. More players means they come more often, not that several come at once.
@@ -30,7 +28,6 @@ GOOD TO KNOW
 - If the target dies or can no longer be hunted, the drone switches to the nearest player it can hunt within 400 m. If there is nobody, it flies away.
 - Your MOB is a safe zone. The mod finds it on every map, and nobody within 300 m of it is picked.
 - Server owners can add more safe zones, or turn off the MOB one.
-
 
 SETUP
 
@@ -43,8 +40,7 @@ Edit it and restart the server. You can change the timing and how it scales with
 
 To try it quickly, set testMode to true. The first drone then launches after about a minute, circles for 30 seconds, and a new one follows every 5 minutes. Turn it off before you go live.
 
-Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page 
-
+Suggestions and bug reports welcome via https://discord.gg/SsM7r8b7ae or through the Github page https://github.com/Michael4170/PVEF_Drone_Strikes
 
 REQUIRES
 
