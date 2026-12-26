@@ -7,8 +7,6 @@ An add-on for PVE Framework (PVEF).
 
 Nowhere is safe. Every so often an enemy FPV drone picks out one of your players, wherever they are on the map, and comes for them. It isn't tied to bases or captures.
 
-There is no message on screen. The buzz of the rotors is your warning.
-
 HOW IT WORKS
 
 1. The first drone comes about 15 minutes into the round. After that, the next one launches a while after the last one finished. The more players are online, the shorter the wait: about 30 minutes for up to 8 players, down to about 10 minutes for 36 or more.
@@ -19,6 +17,8 @@ HOW IT WORKS
 Strikes are not pinpoint. Most dives are aimed 4 to 14 m off the player, and the aim point is locked when the dive starts, so keep moving. About 1 in 10 is aimed straight at you. The drone also goes off on anything it hits on the way down, so a roof or a tree can save you.
 
 Shoot it down and the warhead goes off in the air where the drone was hit.
+
+All settings and timings are adjustable through the JSON once loaded on the server.
 
 GOOD TO KNOW
 
