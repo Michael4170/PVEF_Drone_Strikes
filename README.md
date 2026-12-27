@@ -5,7 +5,7 @@ PVEF - DRONE STRIKES [ALPHA]
 
 An add-on for PVE Framework (PVEF).
 
-Nowhere is safe. Every so often an enemy FPV drone picks out one of your players, wherever they are on the map, and comes for them. It isn't tied to bases or captures.
+Nowhere is safe. Every so often an enemy FPV drone picks out one of your players, wherever they are on the map, and comes for them.
 
 HOW IT WORKS
 
